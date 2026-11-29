@@ -1,14 +1,14 @@
-# Mac Ringlight
+# Mac Ringled
 
-A macOS-inspired ringlight extension for GNOME Shell. Illuminate the edges of your desktop with a customizable, rounded rectangular light overlay.
+A macOS-inspired ringled extension for GNOME Shell. Illuminate the edges of your desktop with a customizable, rounded rectangular light overlay.
 
 [![Get it on GNOME Extensions](https://img.shields.io/badge/GNOME%20Extensions-Install-4A86CF?logo=gnome&logoColor=white)](https://extensions.gnome.org/extension/11912/mac-ringled/)
 
-![Mac Ringlight preview](screenshots/image.png)
+![Mac Ringled preview](screenshots/image.png)
 
 ## Features
 
-- macOS-inspired rounded rectangular ringlight overlay.
+- macOS-inspired rounded rectangular ringled overlay.
 - Adjustable color temperature and brightness.
 - Smooth preferences controls.
 - Overlay designed to remain visible above the dock.
@@ -29,7 +29,7 @@ Other GNOME Shell versions may require adjustments.
 
 ### Option 1: GNOME Extensions (Recommended)
 
-Install Mac Ringlight directly from the official GNOME Extensions website:
+Install Mac Ringled directly from the official GNOME Extensions website:
 
 **[Install Mac Ringled](https://extensions.gnome.org/extension/11912/mac-ringled/)**
 

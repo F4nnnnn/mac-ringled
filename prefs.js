@@ -57,10 +57,10 @@ function addPercentScale(group, settings, key, title, subtitle, min, max, step, 
     return flushPending;
 }
 
-export default class MacRinglightPreferences extends ExtensionPreferences {
+export default class MacRingledPreferences extends ExtensionPreferences {
     fillPreferencesWindow(window) {
         const settings = this.getSettings();
-        window._ringlightSettings = settings;
+        window._ringledSettings = settings;
 
         const pendingSliderCommits = [];
         window.connect('close-request', () => {
@@ -70,19 +70,19 @@ export default class MacRinglightPreferences extends ExtensionPreferences {
         });
 
         const page = new Adw.PreferencesPage({
-            title: 'Ringlight',
+            title: 'Ringled',
             icon_name: 'display-brightness-symbolic',
         });
         window.add(page);
 
         const generalGroup = new Adw.PreferencesGroup({
             title: 'Umum',
-            description: 'Atur tampilan bingkai. Saat aktif, ringlight berada di depan dock seperti macOS.',
+            description: 'Atur tampilan bingkai. Saat aktif, ringled berada di depan dock seperti macOS.',
         });
         page.add(generalGroup);
 
         const enabledRow = new Adw.SwitchRow({
-            title: 'Aktifkan Ringlight',
+            title: 'Aktifkan Ringled',
             subtitle: 'Tampilkan atau sembunyikan bingkai bercahaya.',
         });
         generalGroup.add(enabledRow);
@@ -97,7 +97,7 @@ export default class MacRinglightPreferences extends ExtensionPreferences {
         const colorModes = ['white', 'warm', 'natural'];
         const colorLabels = ['White', 'Warm', 'Natural'];
         const colorRow = new Adw.ComboRow({
-            title: 'Warna ringlight',
+            title: 'Warna ringled',
             subtitle: 'White: putih dingin · Warm: putih hangat · Natural: putih netral.',
             model: Gtk.StringList.new(colorLabels),
         });
@@ -113,7 +113,7 @@ export default class MacRinglightPreferences extends ExtensionPreferences {
 
         pendingSliderCommits.push(addPercentScale(
             appearanceGroup, settings, 'intensity',
-            'Intensitas cahaya', 'Kecerahan ringlight; rentang ditingkatkan hingga 150%.',
+            'Intensitas cahaya', 'Kecerahan ringled; rentang ditingkatkan hingga 150%.',
             35, 150, 1
         ));
         pendingSliderCommits.push(addPercentScale(

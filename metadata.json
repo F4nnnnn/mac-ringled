@@ -1,7 +1,7 @@
 {
     "uuid": "mac-ringled@satria.local",
     "name": "Mac Ringled",
-    "description": "A macOS-inspired rounded rectangular ringlight overlay for GNOME Shell with smooth preferences sliders, adjustable color temperature, bright glow, dock overlay, and a persistent top-panel indicator.",
+    "description": "A macOS-inspired rounded rectangular ringled overlay for GNOME Shell with smooth preferences sliders, adjustable color temperature, bright glow, dock overlay, and a persistent top-panel indicator.",
     "url": "https://github.com/F4nnnnn/mac-ringled",
     "version": 17,
     "shell-version": [

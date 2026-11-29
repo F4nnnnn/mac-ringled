@@ -26,7 +26,7 @@ function clamp(value, min, max) {
     return Math.min(max, Math.max(min, value));
 }
 
-export default class MacRinglightExtension extends Extension {
+export default class MacRingledExtension extends Extension {
     enable() {
         this._settings = this.getSettings();
         this._settingsSignals = [];
@@ -48,7 +48,7 @@ export default class MacRinglightExtension extends Extension {
 
         // The frame is deliberately non-reactive: clicks pass through to apps.
         this._frame = new St.Widget({
-            name: 'mac-ringlight-frame',
+            name: 'mac-ringled-frame',
             reactive: false,
             can_focus: false,
             track_hover: false,
@@ -66,14 +66,14 @@ export default class MacRinglightExtension extends Extension {
         });
         Main.layoutManager.uiGroup.set_child_above_sibling(this._frame, null);
 
-        this._indicator = new PanelMenu.Button(0.0, 'Mac Ringlight', false);
+        this._indicator = new PanelMenu.Button(0.0, 'Mac Ringled', false);
         this._icon = new St.Icon({
             icon_name: 'display-brightness-symbolic',
             style_class: 'system-status-icon',
         });
         this._indicator.add_child(this._icon);
 
-        // Left-click toggles the ringlight immediately; right-click opens the menu.
+        // Left-click toggles the ringled immediately; right-click opens the menu.
         this._panelPressSignal = this._indicator.connect('button-press-event', (_actor, event) => {
             const button = event.get_button();
 
@@ -94,7 +94,7 @@ export default class MacRinglightExtension extends Extension {
         });
 
         this._switchItem = new PopupMenu.PopupSwitchMenuItem(
-            'Ringlight',
+            'Ringled',
             this._settings.get_boolean('enabled')
         );
         this._switchItem.connect('toggled', (_item, state) => {
@@ -105,14 +105,14 @@ export default class MacRinglightExtension extends Extension {
         this._indicator.menu.addAction('Preferences', () => this.openPreferences());
         Main.panel.addToStatusArea(this.uuid, this._indicator, 0, 'right');
 
-        // Keep Ringlight immediately to the LEFT of Network Monitor.
+        // Keep Ringled immediately to the LEFT of Network Monitor.
         // Its horizontal screen position is compensated when the monitor
         // changes width, so live traffic digits cannot move the icon.
         this._watchPanelBoxes();
         this._schedulePanelPlacement();
         // Network Monitor may be started after this extension during login.
         // Retry discovery until its panel actor is present instead of pinning
-        // Ringlight to a temporary/fallback position in the right panel box.
+        // Ringled to a temporary/fallback position in the right panel box.
         this._startPanelPlacementRetry();
 
         for (const key of SETTING_KEYS) {
@@ -302,7 +302,7 @@ export default class MacRinglightExtension extends Extension {
 
         // During login an actor can exist before it receives a real allocation.
         // Wait for panel layout rather than falling back to a potentially
-        // incorrect child index and inserting Ringlight among CPU/RAM metrics.
+        // incorrect child index and inserting Ringled among CPU/RAM metrics.
         if (allocated.length === 0)
             return null;
 
@@ -389,7 +389,7 @@ export default class MacRinglightExtension extends Extension {
         const direction = this._getPanelChildOrderDirection(targetBox, targetActor, container);
         if (direction === 0) {
             // Layout is not stable/allocated yet. Do not guess and risk placing
-            // Ringlight between CPU and RAM; retry after the next allocation.
+            // Ringled between CPU and RAM; retry after the next allocation.
             this._startPanelPlacementRetry();
             return;
         }
@@ -615,7 +615,7 @@ export default class MacRinglightExtension extends Extension {
         const requestedTopInset = height * clamp(this._settings.get_double('top-inset'), 0.01, 0.08);
         const panelHeight = Main.layoutManager.panelBox.get_height();
         const topInset = Math.max(requestedTopInset, panelHeight + 4);
-        // Keep the lower edge close to the screen edge. The ringlight is
+        // Keep the lower edge close to the screen edge. The ringled is
         // intentionally drawn in front of the dock, not moved above it.
         const bottomInset = height * 0.005;
         const thickness = clamp(this._settings.get_double('thickness'), 0.035, 0.12) * shortSide;
