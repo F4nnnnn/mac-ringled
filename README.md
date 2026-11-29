@@ -99,5 +99,5 @@ Mac Ringlight is an independent GNOME Shell extension inspired by the visual des
 ---
 
 <p align="center">
-  **Mac Ringled** · Made for GNOME Shell
+  Mac Ringled · Made for GNOME Shell
 </p>
