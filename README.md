@@ -31,7 +31,7 @@ Other GNOME Shell versions may require adjustments.
 
 Install Mac Ringlight directly from the official GNOME Extensions website:
 
-**[Install Mac Ringlight](https://extensions.gnome.org/extension/11912/mac-ringled/)**
+**[Install Mac Ringled](https://extensions.gnome.org/extension/11912/mac-ringled/)**
 
 ### Option 2: Install from source
 
