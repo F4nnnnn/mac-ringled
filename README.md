@@ -94,7 +94,7 @@ When reporting a problem, include your GNOME Shell version, Linux distribution, 
 
 ## Acknowledgments
 
-Mac Ringlight is an independent GNOME Shell extension inspired by the visual design of macOS. It is not affiliated with or endorsed by Apple.
+Mac Ringled is an independent GNOME Shell extension inspired by the visual design of macOS. It is not affiliated with or endorsed by Apple.
 
 ---
 
