@@ -1,103 +1,152 @@
 # Mac Ringled
 
-A macOS-inspired ringled extension for GNOME Shell. Illuminate the edges of your desktop with a customizable, rounded rectangular light overlay.
+A macOS-inspired screen-edge lighting extension for GNOME Shell. Bring an elegant illuminated frame to your Linux desktop with customizable colors, brightness, glow, and rounded corners.
 
-[![Get it on GNOME Extensions](https://img.shields.io/badge/GNOME%20Extensions-Install-4A86CF?logo=gnome&logoColor=white)](https://extensions.gnome.org/extension/11912/mac-ringled/)
+<p align="left">
+  <a href="https://extensions.gnome.org/extension/11912/mac-ringled/">
+    <img src="https://img.shields.io/badge/GNOME%20Extensions-Install-4A86CF?logo=gnome&logoColor=white" alt="Get it on GNOME Extensions">
+  </a>
+  <img src="https://img.shields.io/badge/GNOME%20Shell-50-4A86CF?logo=gnome&logoColor=white" alt="GNOME Shell 50">
+  <img src="https://img.shields.io/badge/Version-17-blue" alt="Version 17">
+</p>
 
-![Mac Ringled preview](screenshots/image.png)
+![Mac Ringled Preview](screenshots/image.png)
 
 ## Features
 
-- macOS-inspired rounded rectangular ringled overlay.
-- Adjustable color temperature and brightness.
-- Smooth preferences controls.
-- Overlay designed to remain visible above the dock.
-- Persistent top-panel indicator for convenient access.
-- Native GNOME Shell integration.
+- **macOS-inspired design** — Elegant rounded rectangular lighting frame around your desktop.
+- **Three color modes** — White, Warm, and Natural.
+- **Adjustable intensity** — Fine-tune brightness from 35% to 150%.
+- **Frame thickness** — Customize the illuminated border width from 4% to 12%.
+- **Glow control** — Adjust the outer glow strength from 0% to 100%.
+- **Corner radius** — Customize the roundness of the frame from 10% to 25%.
+- **Top inset control** — Adjust the distance between the frame and GNOME's top panel.
+- **Dock overlay** — The illuminated frame stays visually above the dock while allowing mouse interactions to pass through.
+- **Panel integration** — Access the extension directly from the GNOME top panel.
+- **Responsive preferences** — Smooth adjustment controls with optimized settings updates.
+
+## Preview
+
+Mac Ringled brings a distinctive macOS-inspired lighting effect to GNOME Shell, designed to complement customized Linux desktops.
 
 ## Compatibility
 
 | Component | Requirement |
 |---|---|
-| Desktop | GNOME Shell 50 |
+| Desktop Environment | GNOME Shell |
+| Supported GNOME Version | 50 |
 | Extension UUID | `mac-ringled@satria.local` |
-| Settings schema | `org.gnome.shell.extensions.mac-ringled` |
-
-Other GNOME Shell versions may require adjustments.
+| Settings Schema | `org.gnome.shell.extensions.mac-ringled` |
+| Platform | Linux |
 
 ## Installation
 
-### Option 1: GNOME Extensions (Recommended)
+### Option 1 — GNOME Extensions (Recommended)
 
-Install Mac Ringled directly from the official GNOME Extensions website:
+Install Mac Ringled directly from the official GNOME Extensions website.
 
-**[Install Mac Ringled](https://extensions.gnome.org/extension/11912/mac-ringled/)**
+<p>
+  <a href="https://extensions.gnome.org/extension/11912/mac-ringled/">
+    <img src="https://img.shields.io/badge/Install%20Mac%20Ringled-GNOME%20Extensions-4A86CF?style=for-the-badge&logo=gnome&logoColor=white" alt="Install Mac Ringled">
+  </a>
+</p>
 
-### Option 2: Install from source
+**[Visit Mac Ringled on GNOME Extensions](https://extensions.gnome.org/extension/11912/mac-ringled/)**
 
-#### Requirements
+### Option 2 — Install from Source
 
-- Linux with GNOME Shell 50
-- Git
-- GNOME Shell extension utilities
-- GLib schema compiler
-
-Clone the repository and run the installer:
+Clone the repository:
 
 ```bash
 git clone https://github.com/F4nnnnn/mac-ringled.git
 cd mac-ringled
-chmod +x install.sh
-./install.sh
 ```
 
-If GNOME does not immediately recognize the extension, log out and log back in.
+Build the extension package:
 
-## Usage
+```bash
+glib-compile-schemas --strict schemas
 
-Use the extension's panel indicator and preferences to control the ringled and customize its appearance.
+gnome-extensions pack --force \
+  --out-dir="$HOME/Downloads"
+```
 
-You can also manage the extension from the terminal:
+Install the generated package for local testing:
+
+```bash
+gnome-extensions install --force \
+  "$HOME/Downloads/mac-ringled@satria.local.shell-extension.zip"
+```
+
+Log out and log back in if GNOME Shell does not immediately recognize the newly installed extension.
+
+Then enable it:
 
 ```bash
 gnome-extensions enable mac-ringled@satria.local
-gnome-extensions disable mac-ringled@satria.local
-gnome-extensions prefs mac-ringled@satria.local
 ```
 
-## Project structure
+## Usage
 
-```text
-mac-ringled/
-├── extension.js
-├── prefs.js
-├── metadata.json
-├── install.sh
-├── schemas/
-└── screenshots/
+Access Mac Ringled through its indicator in the GNOME top panel.
+
+
+### Available Settings
+
+| Setting | Description | Range |
+|---|---|---|
+| Color Mode | White, Warm, Natural | 3 modes |
+| Intensity | Lighting brightness | 35–150% |
+| Thickness | Frame width | 4–12% |
+| Glow | Outer glow strength | 0–100% |
+| Radius | Corner roundness | 10–25% |
+| Top Inset | Distance from top panel | 1–8% |
+
+## Terminal Commands
+
+Manage Mac Ringled through the GNOME Extensions CLI:
+
+```bash
+# Enable
+gnome-extensions enable mac-ringled@satria.local
+
+# Disable
+gnome-extensions disable mac-ringled@satria.local
+
+# Open preferences
+gnome-extensions prefs mac-ringled@satria.local
+
+# View extension information
+gnome-extensions info mac-ringled@satria.local
 ```
 
 ## Uninstallation
 
 ```bash
 gnome-extensions disable mac-ringled@satria.local
-rm -rf ~/.local/share/gnome-shell/extensions/mac-ringled@satria.local
+gnome-extensions uninstall mac-ringled@satria.local
 ```
-
-Log out and log back in if the extension remains visible.
 
 ## Contributing
 
-Issues, feature requests, and pull requests are welcome.
+Contributions, bug reports, and feature requests are welcome.
 
-When reporting a problem, include your GNOME Shell version, Linux distribution, and steps to reproduce the issue.
+When reporting an issue, please include:
+
+- GNOME Shell version.
+- Linux distribution.
+- Steps to reproduce the issue.
+- Relevant error messages or logs.
 
 ## Acknowledgments
 
-Mac Ringled is an independent GNOME Shell extension inspired by the visual design of macOS. It is not affiliated with or endorsed by Apple.
+Mac Ringled is an independent GNOME Shell extension inspired by the visual design language of macOS.
+
+It is not affiliated with, endorsed by, or sponsored by Apple.
 
 ---
 
 <p align="center">
-  Mac Ringled · Made for GNOME Shell
+  <b>Mac Ringled</b><br>
+  Made for GNOME Shell.
 </p>
