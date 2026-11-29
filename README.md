@@ -80,7 +80,7 @@ mac-ringled/
 ## Uninstallation
 
 ```bash
-gnome-extensions disable mac-ringlight@satria.local
+gnome-extensions disable mac-ringled@satria.local
 rm -rf ~/.local/share/gnome-shell/extensions/mac-ringled@satria.local
 ```
 
@@ -99,5 +99,5 @@ Mac Ringlight is an independent GNOME Shell extension inspired by the visual des
 ---
 
 <p align="center">
-  **Mac Ringlight** · Made for GNOME Shell
+  **Mac Ringled** · Made for GNOME Shell
 </p>
