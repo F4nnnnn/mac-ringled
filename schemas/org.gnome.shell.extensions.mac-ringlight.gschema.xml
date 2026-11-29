@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <schemalist>
-  <schema id="org.gnome.shell.extensions.mac-ringlight" path="/org/gnome/shell/extensions/mac-ringlight/">
+  <schema id="org.gnome.shell.extensions.mac-ringled" path="/org/gnome/shell/extensions/mac-ringled/">
     <key name="enabled" type="b">
       <default>true</default>
-      <summary>Enable the ringlight overlay</summary>
+      <summary>Enable the ringled</summary>
     </key>
     <key name="color-mode" type="s">
       <default>'white'</default>
-      <summary>Ringlight color temperature</summary>
-      <description>Choose white, warm, or natural ringlight color.</description>
+      <summary>Ringled color temperature</summary>
+      <description>Choose white, warm, or natural ringled color.</description>
     </key>
     <key name="intensity" type="d">
       <default>1.25</default>
