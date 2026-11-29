@@ -20,8 +20,8 @@ A macOS-inspired ringlight extension for GNOME Shell. Illuminate the edges of yo
 | Component | Requirement |
 |---|---|
 | Desktop | GNOME Shell 50 |
-| Extension UUID | `mac-ringlight@satria.local` |
-| Settings schema | `org.gnome.shell.extensions.mac-ringlight` |
+| Extension UUID | `mac-ringled@satria.local` |
+| Settings schema | `org.gnome.shell.extensions.mac-ringled` |
 
 Other GNOME Shell versions may require adjustments.
 
@@ -55,14 +55,14 @@ If GNOME does not immediately recognize the extension, log out and log back in.
 
 ## Usage
 
-Use the extension's panel indicator and preferences to control the ringlight and customize its appearance.
+Use the extension's panel indicator and preferences to control the ringled and customize its appearance.
 
 You can also manage the extension from the terminal:
 
 ```bash
-gnome-extensions enable mac-ringlight@satria.local
-gnome-extensions disable mac-ringlight@satria.local
-gnome-extensions prefs mac-ringlight@satria.local
+gnome-extensions enable mac-ringled@satria.local
+gnome-extensions disable mac-ringled@satria.local
+gnome-extensions prefs mac-ringled@satria.local
 ```
 
 ## Project structure
@@ -81,7 +81,7 @@ mac-ringled/
 
 ```bash
 gnome-extensions disable mac-ringlight@satria.local
-rm -rf ~/.local/share/gnome-shell/extensions/mac-ringlight@satria.local
+rm -rf ~/.local/share/gnome-shell/extensions/mac-ringled@satria.local
 ```
 
 Log out and log back in if the extension remains visible.
